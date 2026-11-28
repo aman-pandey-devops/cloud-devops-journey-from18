@@ -1,0 +1,108 @@
+Day 14 – Python and PostgreSQL Integration with Docker Compose
+
+Overview
+
+Today, I built a small Python and PostgreSQL demo to understand how a Python application communicates with a database.
+
+PostgreSQL ran inside a Docker container using Docker Compose, while the Python application ran locally inside a virtual environment.
+
+What I Practiced
+
+1. PostgreSQL with Docker Compose
+
+- Used the "postgres:16-alpine" image.
+- Created a PostgreSQL service named "db".
+- Configured the database username, password, and database name using environment variables.
+- Started and managed the database container using Docker Compose.
+
+2. Database and SQL Basics
+
+- Created a database table named "notes".
+- Used "CREATE TABLE" to define the table structure.
+- Used "INSERT" to save records.
+- Used "SELECT" to retrieve saved records.
+
+3. Docker Port Mapping
+
+Configured:
+
+"127.0.0.1:5432:5432"
+
+This mapped the host machine's port 5432 to PostgreSQL's port 5432 inside the container. The loopback address restricted access to the local machine.
+
+4. Persistent Storage with Docker Volume
+
+Created a named volume called "postgres_data" and mounted it at:
+
+"/var/lib/postgresql/data"
+
+This allowed PostgreSQL data to persist when the container was removed using "docker compose down".
+
+5. Python Virtual Environment
+
+Created and activated a Python virtual environment using "venv".
+
+This keeps project dependencies isolated from other Python projects.
+
+6. Python and PostgreSQL Connection
+
+Installed the "psycopg" driver using pip.
+
+Used:
+
+- "import psycopg" to load the database driver.
+- "psycopg.connect()" to establish a database connection.
+- "execute()" to run SQL queries.
+- "commit()" to save database changes.
+- "fetchall()" to retrieve records.
+- "close()" to close the database connection.
+
+7. Python Application
+
+Created "app.py" to:
+
+- Connect to PostgreSQL.
+- Insert a sample note.
+- Retrieve all saved notes.
+- Display the results in the terminal.
+- Close the database connection.
+
+Technologies Used
+
+- Python
+- PostgreSQL
+- Docker
+- Docker Compose
+- Psycopg
+- SQL
+- Linux / Ubuntu
+
+Key Learnings
+
+- How a Python application communicates with PostgreSQL.
+- The difference between a Docker image and a container.
+- The purpose of port mapping.
+- Why database volumes are important for persistent storage.
+- How Python virtual environments manage dependencies.
+- How SQL is used to insert and retrieve database records.
+- How Docker Compose manages database services.
+
+Architecture
+
+Python Application (Local Virtual Environment)
+↓
+Psycopg Database Driver
+↓
+PostgreSQL (Docker Container)
+↓
+Docker Named Volume ("postgres_data")
+
+Important Note
+
+This was a learning demo, not a complete web application. The Python application ran locally, and PostgreSQL ran in Docker. The Python application was not containerized yet.
+
+Database credentials were kept out of this repository.
+
+Next Step
+
+Build a web application using Flask and PostgreSQL, containerize the application with Docker, and prepare it for deployment on AWS EC2.
