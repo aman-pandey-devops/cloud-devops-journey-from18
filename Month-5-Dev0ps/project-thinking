@@ -1,0 +1,3 @@
+ Today I Started working on a new Flask Notes App project using Python, Flask, and PostgreSQL. The goal is to build a functional application and gradually integrate Docker, Docker Compose, and AWS EC2 deployment.
+
+Currently setting up the project structure and building the application step by step.
