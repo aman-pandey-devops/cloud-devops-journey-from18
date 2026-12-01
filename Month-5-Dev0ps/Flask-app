@@ -1,0 +1,7 @@
+Continued building my Flask Notes App using Python, Flask, and PostgreSQL.
+
+- Created the "notes" table with appropriate data types and constraints.
+- Practiced inserting and retrieving records using SQL ("INSERT" and "SELECT").
+- Explored database structure, tables, columns, and primary keys.
+
+Next: Connecting Flask to PostgreSQL using Psycopg.
