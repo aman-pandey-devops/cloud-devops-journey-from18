@@ -1,0 +1,20 @@
+Flask Notes App – Development Progress
+
+Completed:
+
+- Created a Flask application with a homepage.
+- Integrated PostgreSQL with Python using Psycopg.
+- Configured database credentials using environment variables and ".env".
+- Created the "notes" table with ID, content, and timestamp columns.
+- Built an HTML form to receive notes.
+- Implemented the Flask POST route to receive note content.
+- Added SQL "INSERT" query, transaction commit, and database connection cleanup.
+
+Current Status:
+The note-saving functionality is implemented in the Flask backend. Actual end-to-end database saving is pending testing.
+
+Next Steps:
+
+- Test note submission and database storage.
+- Retrieve and display saved notes on the homepage.
+- Continue developing the application functionality.
