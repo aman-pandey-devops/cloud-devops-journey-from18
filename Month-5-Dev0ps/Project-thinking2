@@ -1,0 +1,24 @@
+Project Status – Flask Notes App
+
+Completed:
+
+- Flask backend connected with PostgreSQL.
+- Notes can be saved and retrieved from the database.
+- Created a basic registration page.
+- Added registration navigation to the homepage.
+- Added a Back to Home link.
+- Tested homepage and registration page navigation.
+
+Current Status:
+
+- Basic Flask application and database functionality are in progress.
+- Registration page is created, but the complete authentication flow is not implemented.
+- Docker and AWS deployment are still pending.
+
+Next Focus:
+
+- Finalize the existing application.
+- Dockerize the Flask application using Docker Compose.
+- Push the Docker image to Docker Hub.
+- Deploy the application on AWS EC2.
+- Configure monitoring using CloudWatch.
