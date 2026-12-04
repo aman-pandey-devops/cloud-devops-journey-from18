@@ -1,0 +1,29 @@
+Flask Notes App – Project Progress
+
+I started building a Notes App using Python Flask and PostgreSQL to understand how a real application works with a backend and database.
+
+What I Have Done
+
+- Created a frontend using HTML and connected it with a Flask backend.
+- Implemented functionality to add notes and retrieve saved notes from PostgreSQL.
+- Connected Flask with PostgreSQL using the Psycopg library.
+- Used environment variables through a ".env" file to manage database credentials.
+- Created a Dockerfile to package the Flask application.
+- Configured ".dockerignore" to exclude sensitive files and unnecessary folders.
+- Created a Docker Compose configuration to manage the Flask application and PostgreSQL containers.
+- Used PostgreSQL "16-alpine" as the database image.
+- Built the Flask Docker image and successfully pushed it to Docker Hub.
+
+Challenges I Faced
+
+- Understanding how frontend, backend, and database communicate with each other.
+- Fixing database connection issues and incorrect configuration values.
+- Understanding SQL queries used to insert and retrieve notes.
+- Learning the difference between Docker images, containers, networks, and volumes.
+- Configuring communication between the Flask and PostgreSQL containers.
+
+Working through these challenges helped me understand the application workflow and how Docker is used to containerize applications.
+
+Next Phase
+
+Deploying the application on AWS EC2, configuring Security Groups, Docker networking, persistent storage, IAM roles, and CloudWatch monitoring.
