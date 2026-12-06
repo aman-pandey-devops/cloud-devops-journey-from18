@@ -1,0 +1,38 @@
+AWS EC2 Deployment — Progress Log
+
+Date: 06 December 2026
+
+1. AWS Infrastructure Setup
+
+- Created a new VPC and public subnet.
+- Created and attached an Internet Gateway.
+- Configured a route table with "0.0.0.0/0" pointing to the Internet Gateway.
+- Created a Security Group with restricted SSH (22) and HTTP (80) access.
+
+2. EC2 Configuration
+
+- Launched an Ubuntu EC2 instance.
+- Connected to the instance using SSH.
+- Installed Docker, Docker Compose V2 and Git.
+
+3. Application Deployment
+
+- Cloned the GitHub repository onto EC2.
+- Created the ".env" file manually on the server.
+- Validated the Docker Compose configuration.
+- Pulled the Flask and PostgreSQL images.
+- Started both services using Docker Compose.
+
+4. Troubleshooting
+
+- Encountered "ModuleNotFoundError: No module named 'dotenv'".
+- Identified the missing "python-dotenv" dependency.
+- Added the missing dependency to "requirements.txt".
+- Verified that the application was accessible after resolving the issue.
+
+5. Deployment Verification
+
+- Confirmed that the application containers were running.
+- Accessed the deployed website using the EC2 public IP from a mobile phone.
+
+
