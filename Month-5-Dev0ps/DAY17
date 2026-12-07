@@ -1,0 +1,14 @@
+Project Progress — AWS EC2 Security Group
+
+Completed:
+
+- Reviewed EC2 Security Group inbound rules.
+- Kept HTTP (80) accessible for the public website.
+- Restricted SSH (22) access.
+- Configured the AWS EC2 Instance Connect prefix list for browser-based terminal access.
+- Verified that PostgreSQL (5432) is not publicly exposed.
+
+Next Step:
+
+- Configure an IAM Role for EC2.
+- Test secure S3 access without storing AWS access keys on the instance.
