@@ -1,0 +1,15 @@
+## What I Learned
+
+- **Dockerfile and Docker Compose:** packaged a Flask app and PostgreSQL as two services that run together with one command.
+- **Container networking:** the web container reaches the database by service name (DB_HOST=db), not localhost.
+- **Persistent data:** a Docker named volume keeps database data even if the container is removed.
+- **Secrets handling:** database credentials live in a .env file that is not pushed to GitHub. On EC2, I created .env manually.
+- **Docker Hub workflow:** tagged and pushed the image, then pulled it on EC2.
+- **AWS deployment:** launched EC2 in a public subnet, configured Security Groups (SSH from my IP only, database port closed), and installed Docker.
+- **IAM Role and monitoring:** gave EC2 read-only S3 access without hardcoded keys, and set up a CloudWatch CPU alarm with SNS email alerts.
+- **Troubleshooting:** fixed a missing Compose setting that stopped the container, created the missing `notes` table in PostgreSQL, and added missing values in .env. Reading logs (`docker compose logs`) first made debugging faster.
+
+## Limitations and Next Steps
+
+- The app has no login, so it is a demo and not meant for public use.
+- Next: GitHub Actions for automatic build and push, then Terraform.
