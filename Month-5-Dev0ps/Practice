@@ -1,0 +1,10 @@
+Troubleshooting Practice – Project 2
+
+Today I practiced troubleshooting and reviewed the following concepts:
+
+1. Environment Variables: Identified a database authentication failure caused by an incorrect "DB_USER" value in ".env".
+2. YAML Syntax Error: Intentionally introduced an error in "compose.yaml" and used the error message and line number to locate and fix it.
+3. Security Group: Troubleshot SSH connectivity after changing Security Groups and learned about the EC2 Instance Connect prefix list.
+4. VPC Networking: Reviewed public and private subnets, private IP addresses, Security Groups, and communication between EC2 instances.
+
+Key Learning: Troubleshooting requires understanding error messages, checking configurations, and identifying the actual cause instead of randomly changing settings.
