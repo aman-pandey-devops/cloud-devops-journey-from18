@@ -1,0 +1,18 @@
+Troubleshooting Practice – Flask Notes App
+
+Completed hands-on troubleshooting drills:
+
+- Fixed incorrect database credentials in ".env".
+- Identified and corrected Docker Compose YAML syntax errors.
+- Troubleshot database container failure and verified volume persistence.
+- Resolved EC2 Security Group and SSH connectivity issues.
+- Practiced Docker image tags and image management.
+- Identified a missing PostgreSQL table using application logs and recreated it.
+
+Key Learnings:
+
+- Reading Docker container logs.
+- Understanding Docker images, containers, and tags.
+- Troubleshooting database connectivity and schema issues.
+- Understanding EC2 Security Groups and network access.
+- Diagnosing application errors independently.
