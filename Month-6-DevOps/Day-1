@@ -1,0 +1,34 @@
+Day 1 - Introduction to GitHub Actions
+
+1. What is GitHub Actions?
+
+GitHub Actions is an automation service provided by GitHub. It allows developers to automate tasks related to their software projects.
+
+2. Why Do We Use GitHub Actions?
+
+It helps reduce repetitive manual tasks such as testing applications, building Docker images and deploying applications.
+
+3. Real-World Use Cases
+
+GitHub Actions can be configured to:
+
+- Run application tests.
+- Build Docker images.
+- Push images to Docker Hub or Amazon ECR.
+- Deploy applications to AWS EC2 or ECS.
+
+These tasks require proper configuration and permissions.
+
+4. Manual vs Automated Tasks
+
+In manual processes, engineers execute commands and perform deployment tasks themselves.
+
+With GitHub Actions, configured tasks can be executed automatically when triggered.
+
+Key Learning
+
+GitHub Actions helps automate repetitive software development and deployment tasks.
+
+Day 1 Status
+
+Completed: Introduction to GitHub Actions.
