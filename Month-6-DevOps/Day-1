@@ -1,34 +1,123 @@
-Day 1 - Introduction to GitHub Actions
+Month 6 – Day 1: GitHub Actions Fundamentals
 
-1. What is GitHub Actions?
+Introduction to GitHub Actions
 
-GitHub Actions is an automation service provided by GitHub. It allows developers to automate tasks related to their software projects.
+GitHub Actions is a GitHub automation service that helps automate tasks such as application testing, Docker image building, pushing images, and deployment.
 
-2. Why Do We Use GitHub Actions?
+It does not automatically know what tasks to perform. We must provide instructions through a workflow YAML file.
 
-It helps reduce repetitive manual tasks such as testing applications, building Docker images and deploying applications.
+1. Workflow
 
-3. Real-World Use Cases
+A workflow is an automation process that defines which tasks should be executed.
 
-GitHub Actions can be configured to:
+Workflow files are stored inside:
 
-- Run application tests.
-- Build Docker images.
-- Push images to Docker Hub or Amazon ECR.
-- Deploy applications to AWS EC2 or ECS.
+.github/workflows/
 
-These tasks require proper configuration and permissions.
+Example:
 
-4. Manual vs Automated Tasks
+.github/
+└── workflows/
+    └── ci.yml
 
-In manual processes, engineers execute commands and perform deployment tasks themselves.
+The "ci.yml" file contains the instructions for GitHub Actions.
 
-With GitHub Actions, configured tasks can be executed automatically when triggered.
+2. Event
+
+An Event is a trigger that tells GitHub Actions when to start a workflow.
+
+Examples:
+
+- "push" – Triggers when code is pushed to GitHub.
+- "pull_request" – Triggers when a pull request activity occurs.
+- "schedule" – Triggers a workflow on a scheduled time.
+
+An Event triggers the workflow; it does not perform the actual tasks.
+
+3. Job
+
+A Job is a group of steps that work together to complete a particular objective.
+
+Examples:
+
+- Test Application
+- Build Docker Image
+- Deploy Application
+
+A workflow can contain multiple Jobs. Independent Jobs can run in parallel by default.
+
+4. Step
+
+A Step is an individual task inside a Job.
+
+Example: A Test Application Job can contain these steps:
+
+1. Set up Python.
+2. Install application dependencies.
+3. Run application tests.
+
+One Job can contain multiple Steps, which normally execute in order.
+
+5. Runner
+
+A Runner is a machine or environment where GitHub Actions executes the Jobs.
+
+There are two main types:
+
+GitHub-hosted Runner
+
+- GitHub provides the machine.
+- It can use an Ubuntu, Windows, or macOS environment.
+- GitHub manages the hosted environment.
+
+Self-hosted Runner
+
+- We provide and configure our own machine.
+- For example, an AWS EC2 instance can be configured as a runner.
+- We are responsible for maintaining that machine.
+
+6. Basic Execution Flow
+
+1. We push code to GitHub.
+2. The configured Event triggers the workflow.
+3. The workflow starts its Jobs.
+4. Jobs execute their Steps.
+5. A Runner provides the environment where those Jobs run.
 
 Key Learning
 
-GitHub Actions helps automate repetitive software development and deployment tasks.
+- GitHub Actions automates configured tasks.
+- Workflow defines the automation process.
+- Event determines when a workflow starts.
+- Job groups related steps.
+- Step represents an individual task.
+- Runner executes the Jobs.
 
-Day 1 Status
+Day 1 – Part 1 Status
 
-Completed: Introduction to GitHub Actions.
+Completed: GitHub Actions Fundamentals
+
+Next: Practical workflow creation using YAML.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
