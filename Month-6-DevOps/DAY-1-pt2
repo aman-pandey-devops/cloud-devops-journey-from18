@@ -1,0 +1,154 @@
+GitHub Actions – Day 1 Part 2
+
+Practical: Creating and Troubleshooting CI Workflow
+
+1. Project Structure
+
+We created a GitHub Actions workflow inside our Flask Notes App repository.
+
+Docker-projects/
+│
+├── Flask-notes-app/
+│   ├── app.py
+│   └── requirements.txt
+│
+└── .github/
+    └── workflows/
+        └── ci.yaml
+
+2. Workflow Configuration
+
+File: ".github/workflows/ci.yaml"
+
+name: Flask App CI
+
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        working-directory: Flask-notes-app
+        run: pip install -r requirements.txt
+
+      - name: Check Python Syntax
+        working-directory: Flask-notes-app
+        run: python -m py_compile app.py
+
+3. What We Practiced
+
+1. Workflow Trigger
+
+"on: push" tells GitHub Actions to start the workflow when changes are pushed.
+
+2. Runner
+
+"runs-on: ubuntu-latest" selects an Ubuntu environment where the job will execute.
+
+3. Checkout
+
+"actions/checkout@v4" fetches and checks out the repository so its files are available to the runner.
+
+4. Setup Python
+
+"actions/setup-python@v5" sets up the required Python environment.
+
+"python-version: '3.12'" specifies the Python version.
+
+5. Install Dependencies
+
+"pip install -r requirements.txt" installs the Python packages required by our application.
+
+6. Syntax Check
+
+"python -m py_compile app.py" checks the Python syntax without starting the Flask application.
+
+7. Working Directory
+
+"working-directory: Flask-notes-app" tells the runner to execute the command inside the Flask application folder.
+
+4. Understanding Workflow Logs
+
+We opened the GitHub Actions workflow run and inspected individual steps.
+
+In the checkout logs, we observed:
+
+- Syncing repository
+- Getting Git version information
+- Fetching repository
+- Checking out the required commit
+
+Fetch: Retrieves repository data from the remote repository.
+
+Checkout: Selects the required commit or branch and makes its files available in the runner's working directory.
+
+5. Troubleshooting Practice
+
+We intentionally entered an incorrect Python filename in the workflow.
+
+Incorrect command:
+
+run: python -m py_compile app-test.py
+
+The workflow failed because the specified file did not exist.
+
+Troubleshooting process:
+
+1. Opened the failed workflow run.
+2. Inspected the failed step.
+3. Read the error logs.
+4. Identified the incorrect filename.
+5. Corrected the filename to "app.py".
+6. Pushed the correction to GitHub.
+7. Verified the successful workflow run.
+
+6. Why Did the Error Appear Only on GitHub Actions?
+
+The incorrect command was written in the workflow file and executed on the GitHub-hosted runner.
+
+We had not executed that command locally in WSL.
+
+WSL and the GitHub Actions runner are separate environments.
+
+7. Important Git Commands Used
+
+git add .github/workflows/ci.yaml
+
+git commit -m "Fix CI syntax check workflow"
+
+git push origin main
+
+- "git add": Stages the modified workflow file.
+- "git commit": Saves the changes in Git history.
+- "git push": Uploads the commit to GitHub.
+
+8. Final Result
+
+- Created a GitHub Actions workflow.
+- Configured an Ubuntu runner.
+- Checked out repository files.
+- Set up Python 3.12.
+- Installed application dependencies.
+- Checked Python syntax.
+- Inspected workflow logs.
+- Practiced intentional failure and troubleshooting.
+- Fixed the workflow and verified a successful run.
+
+What I Learned
+
+GitHub Actions automates tasks using workflow YAML files. CI is the development practice of frequently integrating code changes and automatically checking them for issues.
+
+I successfully created and tested a basic CI workflow for my Flask Notes App.
+
+Note: This project currently demonstrates basic CI checks. Automated application deployment (CD) is not implemented yet.
