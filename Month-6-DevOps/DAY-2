@@ -1,0 +1,86 @@
+Day 2 – Automated Testing with Pytest
+
+1. Overview
+
+Learned the fundamentals of Python automated testing and implemented a basic unit test using the Pytest framework.
+
+2. Concepts Covered
+
+Software Testing
+
+The process of verifying that software behaves as expected.
+
+Manual Testing
+
+Testing performed manually by interacting with an application and checking its functionality.
+
+Automated Testing
+
+Testing performed through code to automatically verify application behaviour.
+
+Unit Testing
+
+Testing individual functions or components independently to verify their expected output.
+
+Pytest
+
+A Python testing framework used to write, discover, and execute automated tests.
+
+3. Pytest Installation
+
+pip install pytest
+
+4. Test Implementation
+
+Created "test_app.py" and implemented a basic addition function with its corresponding test.
+
+def add(a, b):
+    return a + b
+
+def test_add():
+    assert add(2, 3) == 5
+
+Implementation Details
+
+- "add()" – Function responsible for addition.
+- "test_add()" – Test function executed by Pytest.
+- "assert" – Verifies whether the actual output matches the expected result.
+- "add(2, 3) == 5" – Validates the expected output.
+
+5. Test Discovery and Execution
+
+Pytest follows naming conventions to discover tests:
+
+- Test files: "test_*.py"
+- Test functions: "test_*"
+
+Execute tests using:
+
+pytest
+
+6. Test Results
+
+- PASSED: Actual output matches the expected output.
+- FAILED: Actual output does not match the expected output.
+
+A test failure helps identify incorrect behaviour in the code.
+
+7. Role of Automated Testing in CI
+
+Automated tests can be integrated into a Continuous Integration workflow using GitHub Actions.
+
+This allows tests to execute automatically when code changes are pushed to the repository.
+
+- Successful tests indicate that the tested functionality meets the defined expectations.
+- Failed tests help identify issues before further integration or deployment.
+
+8. Learning Outcomes
+
+- Understanding manual and automated testing.
+- Understanding unit testing fundamentals.
+- Installing and using Pytest.
+- Writing basic test functions using "assert".
+- Understanding test discovery and execution.
+- Identifying successful and failed test results.
+
+
