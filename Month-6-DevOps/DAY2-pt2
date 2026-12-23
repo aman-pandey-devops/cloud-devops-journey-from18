@@ -1,0 +1,60 @@
+Day 2-PT2 – Pytest Fundamentals & Flask Application Testing
+
+1. Pytest Fundamentals
+
+- Pytest is a Python testing framework used to execute automated tests.
+- "assert" verifies whether the actual result matches the expected result.
+- Pytest discovers test files following the "test_*.py" naming convention.
+- Test functions must start with "test_".
+- "pytest -v" runs tests with detailed output.
+
+2. Unit Testing
+
+Unit testing verifies individual functions or components independently.
+
+Practised writing a simple "add()" function and validating its output using "test_add()".
+
+3. Flask Application Testing
+
+- Flask provides a Test Client to simulate HTTP requests without starting a browser.
+- "client.get("/")" sends a GET request to the homepage route.
+- "response.status_code" verifies the HTTP response status.
+- "test_home()" checks whether the homepage returns a successful response.
+
+4. Mocking Database Connections
+
+Used Python's "unittest.mock.patch" to replace the actual database connection during testing.
+
+- Prevents the test from requiring a running PostgreSQL database.
+- Provides a controlled, fake database response.
+- Practised mocking the connection, cursor and "fetchall()" result.
+
+Important: The homepage test currently verifies the response using mocked database data. It does not test a real PostgreSQL connection.
+
+5. Test Execution
+
+Executed:
+
+pytest -v
+
+Result: 2 tests passed.
+
+- "test_add()"
+- "test_home()"
+
+6. Key Learnings
+
+- Understood how pytest discovers and executes tests.
+- Practised writing unit tests using assertions.
+- Learned how Flask Test Client simulates HTTP requests.
+- Understood how mocking isolates application tests from external dependencies.
+- Verified the homepage route using an automated test.
+
+7. Pending Tasks
+
+- Rewrite the test code independently.
+- Write a test for the "/add" POST route.
+- Integrate pytest into the existing GitHub Actions CI workflow.
+- Test a failing case and troubleshoot it.
+
+Day 2 Progress: Local pytest fundamentals and Flask homepage testing practised. CI integration is pending.
