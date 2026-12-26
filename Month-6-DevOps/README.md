@@ -13,8 +13,9 @@ The CI pipeline performs the following steps:
 5. Automated Testing: Runs pytest to verify application behavior through automated tests.
 6. Docker Image Build: Builds a Docker image to verify that the Dockerfile and build context are configured correctly.
 
-CI Workflow Diagram
+### CI Workflow Diagram
 
+```mermaid
 flowchart TD
     A[Developer Pushes Code] --> B[GitHub Actions Trigger]
     B --> C[Checkout Repository]
