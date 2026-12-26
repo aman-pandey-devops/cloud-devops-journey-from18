@@ -26,7 +26,7 @@ flowchart TD
     G --> H[Build Docker Image]
     H --> I[CI Pipeline Passed]
 
-What I Learned
+### What I Learned
 
 - Understanding Continuous Integration and GitHub Actions.
 - Creating workflows using YAML configuration.
