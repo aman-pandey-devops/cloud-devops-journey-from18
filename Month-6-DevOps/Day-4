@@ -1,0 +1,107 @@
+ Day 4: CI Troubleshooting and Debugging
+
+1. Objective
+
+The objective of Day 4 was to understand how to troubleshoot failures in a GitHub Actions CI pipeline by inspecting workflow logs, identifying root causes, and fixing errors.
+
+2. What I Practiced
+
+I intentionally introduced three different errors into my Flask Notes App project to understand how GitHub Actions detects failures.
+
+Task 1: Python Syntax Error
+
+What I did:
+
+- Introduced an intentional syntax error in "app.py".
+- Committed and pushed the changes to GitHub.
+- GitHub Actions automatically triggered the CI workflow.
+
+How I fixed it:
+
+- Opened the GitHub Actions tab.
+- Inspected the workflow logs.
+- Identified the Python syntax error.
+- Corrected the code and pushed the changes again.
+
+What I learned:
+
+"python -m py_compile app.py" checks Python code for syntax errors without running the application.
+
+Task 2: Pytest Failure
+
+What I did:
+
+- Intentionally modified the test code in "test_app.py".
+- Pushed the changes to GitHub.
+- The automated test step failed.
+
+How I fixed it:
+
+- Inspected the pytest output in GitHub Actions logs.
+- Checked the failed assertion and expected versus actual results.
+- Identified the issue and corrected the test code.
+- Pushed the fix and verified the workflow.
+
+What I learned:
+
+Pytest helps identify whether application functionality behaves as expected. It reports failed tests but does not automatically fix the code.
+
+Task 3: Dockerfile Error
+
+What I did:
+
+- Intentionally introduced an error in the Dockerfile's "COPY" instruction.
+- Pushed the changes to GitHub.
+- The Docker image build step failed.
+
+How I fixed it:
+
+- Opened the failed workflow logs.
+- Inspected the Docker build error.
+- Identified that the "COPY" instruction required at least two arguments.
+- Corrected the Dockerfile and pushed the changes again.
+
+What I learned:
+
+Docker build logs help identify problems related to Dockerfile instructions, build context, file paths, and dependencies.
+
+3. How I Troubleshot CI Failures
+
+My troubleshooting process:
+
+1. Opened the GitHub repository.
+2. Navigated to the Actions tab.
+3. Opened the failed workflow run.
+4. Inspected the failed job and step logs.
+5. Identified the root cause.
+6. Fixed the error locally.
+7. Committed and pushed the changes.
+8. Verified that the CI pipeline passed.
+
+4. CI Workflow Diagram
+
+flowchart TD
+    A["Developer Pushes Code"] --> B["GitHub Actions Trigger"]
+    B --> C["Checkout Repository"]
+    C --> D["Setup Python"]
+    D --> E["Install Dependencies"]
+    E --> F["Python Syntax Check"]
+    F --> G["Run Pytest"]
+    G --> H["Build Docker Image"]
+    H --> I["CI Pipeline Passed"]
+
+5. What I Learned
+
+- How to troubleshoot GitHub Actions workflow failures.
+- How to inspect CI logs and identify root causes.
+- How to debug Python syntax errors.
+- How to identify failed automated tests using pytest.
+- How to troubleshoot Dockerfile build errors.
+- Why inspecting logs is important in CI/CD pipelines.
+- How to fix errors and verify the workflow again.
+
+6. Practical Experience
+
+I intentionally introduced errors in my project to simulate real-world CI failures. I used GitHub Actions logs to identify the problems, fixed them, and successfully verified the pipeline again.
+
+Day 4 Status: Completed
