@@ -1,0 +1,120 @@
+# Day 5: AWS ECS Fundamentals
+
+1. What is Amazon ECS?
+
+Amazon Elastic Container Service (ECS) is a container orchestration service provided by AWS.
+
+It helps us run, manage, and scale containerized applications without manually managing every container.
+
+2. ECS Cluster
+
+A Cluster is a logical environment in ECS where we organize and run Tasks.
+
+- A cluster can contain multiple Tasks.
+- Multiple applications or workloads can run in the same cluster.
+- Creating a cluster does not automatically start containers.
+
+3. Task Definition
+
+A Task Definition is a blueprint that tells ECS how to run containers.
+
+It contains configuration such as:
+
+- Container image
+- Container name
+- CPU and memory requirements
+- Port configuration
+- Environment variables
+
+Example: It tells ECS which Docker image to use and what configuration is required to run it.
+
+Important: A Task Definition only provides instructions. It does not start a container by itself.
+
+4. ECS Task
+
+A Task is the actual running workload created using a Task Definition.
+
+- ECS uses the Task Definition to launch a Task.
+- A Task can contain one or multiple containers.
+- Multiple Tasks can run using the same Task Definition.
+
+5. ECS Service
+
+An ECS Service helps maintain the desired number of running Tasks.
+
+Example:
+
+If the desired count is 2, ECS Service tries to maintain two running Tasks.
+
+If a Task stops unexpectedly, ECS Service can launch a replacement Task.
+
+Important: ECS can replace a failed Task, but it cannot automatically fix bugs in application code.
+
+6. ECS Launch Options
+
+ECS provides two main compute options:
+
+A. ECS with EC2
+
+- We provide and manage EC2 instances.
+- ECS runs Tasks on the EC2 infrastructure.
+- We have more control over the underlying infrastructure.
+- We are responsible for server maintenance and capacity management.
+
+B. ECS with Fargate
+
+- Server infrastructure is managed by AWS.
+- We do not need to create or maintain EC2 instances.
+- We focus on Task Definitions and containerized applications.
+- It reduces server management responsibilities.
+
+7. Fargate vs EC2
+
+Feature| Fargate| EC2
+Server management| AWS manages it| We manage it
+Infrastructure control| Less| More
+Server maintenance| Not required by us| Our responsibility
+Customization| More limited| More control
+Use case| Reduce infrastructure management| Custom infrastructure requirements
+
+Both options can run small and large applications.
+
+8. Troubleshooting in ECS
+
+Fargate
+
+- Check ECS Task status.
+- Check CloudWatch application logs.
+- Check ECS Service events.
+- Verify environment variables and networking.
+
+EC2
+
+- Perform the same ECS troubleshooting.
+- Also check EC2 instance health.
+- Check server resources and infrastructure configuration.
+
+ECS manages container workloads, but developers and DevOps engineers must investigate and fix application or configuration problems.
+
+9. What I Learned Today
+
+- Introduction to Amazon ECS.
+- Understanding ECS Cluster.
+- Difference between Task Definition and Task.
+- Understanding ECS Service and desired count.
+- Difference between ECS Fargate and EC2.
+- Basic troubleshooting concepts in ECS.
+
+10. Important Notes
+
+- Cluster is a logical environment for organizing Tasks.
+- Task Definition is a blueprint.
+- Task is the running workload.
+- ECS Service maintains the desired number of Tasks.
+- Fargate removes the need to manage underlying servers.
+- EC2 provides more infrastructure control.
+- Replacing a Task does not automatically fix application bugs.
+
+Day 5 Status: ECS Fundamentals – Conceptual Learning Completed.
+
+Next: Docker Compose vs ECS mapping and practical ECS deployment.
