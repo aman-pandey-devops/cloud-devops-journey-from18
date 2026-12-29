@@ -2,119 +2,242 @@
 
 1. What is Amazon ECS?
 
-Amazon Elastic Container Service (ECS) is a container orchestration service provided by AWS.
+Amazon Elastic Container Service (ECS) is a fully managed AWS container orchestration service.
 
-It helps us run, manage, and scale containerized applications without manually managing every container.
+It helps us deploy, run, manage, and scale Docker containers on AWS without manually managing every container.
 
-2. ECS Cluster
+Why do we use ECS?
 
-A Cluster is a logical environment in ECS where we organize and run Tasks.
+- To run containerized applications on AWS.
+- To manage multiple containers and tasks.
+- To maintain the desired number of running tasks.
+- To replace failed tasks through ECS Services.
+- To integrate containers with AWS services such as ALB and CloudWatch.
 
-- A cluster can contain multiple Tasks.
-- Multiple applications or workloads can run in the same cluster.
+2. Important ECS Components
+
+A. ECS Cluster
+
+- A logical environment used to organize ECS tasks and services.
+- Multiple tasks and services can run inside one cluster.
 - Creating a cluster does not automatically start containers.
 
-3. Task Definition
+B. Task Definition
 
-A Task Definition is a blueprint that tells ECS how to run containers.
+A Task Definition is a blueprint that describes how ECS should run containers.
 
-It contains configuration such as:
+It can include:
 
-- Container image
+- Docker image
 - Container name
 - CPU and memory requirements
-- Port configuration
+- Port mappings
 - Environment variables
+- Container settings
 
-Example: It tells ECS which Docker image to use and what configuration is required to run it.
+It does not execute the application by itself.
 
-Important: A Task Definition only provides instructions. It does not start a container by itself.
-
-4. ECS Task
+C. Task
 
 A Task is the actual running workload created using a Task Definition.
 
-- ECS uses the Task Definition to launch a Task.
+- ECS uses the Task Definition to launch containers.
 - A Task can contain one or multiple containers.
-- Multiple Tasks can run using the same Task Definition.
+- Tasks can run inside an ECS Cluster.
 
-5. ECS Service
+D. ECS Service
 
 An ECS Service helps maintain the desired number of running Tasks.
 
+For example:
+
+- Desired count = 2
+- Two Tasks should remain running.
+- If a Task stops unexpectedly, the Service can start a replacement.
+
+An ECS Service does not automatically fix application bugs.
+
+3. ECS Workflow
+
+1. Prepare the application and Docker image.
+2. Store the image in a container registry such as Docker Hub or Amazon ECR.
+3. Create an ECS Cluster.
+4. Create a Task Definition.
+5. Start a Task or create an ECS Service.
+6. ECS pulls the image and starts the container.
+7. Monitor the application using ECS and CloudWatch.
+
+4. ECS Launch Types / Compute Options
+
+ECS supports two important compute options:
+
+A. ECS with Fargate
+
+AWS manages the underlying compute infrastructure.
+
+Advantages:
+
+- No need to manage EC2 instances.
+- No direct server maintenance.
+- Focus on application deployment and container management.
+- Suitable for applications where we want less infrastructure management.
+
+B. ECS with EC2
+
+We use our own EC2 instances as the underlying compute capacity.
+
+Advantages:
+
+- More control over the infrastructure.
+- Control over EC2 instance types and host configuration.
+- Useful for specialized workloads and host-level customization.
+- Requires managing EC2 instances and their resources.
+
+Fargate vs EC2
+
+ECS with Fargate| ECS with EC2
+AWS manages underlying infrastructure| We manage EC2 instances
+No direct host management| Host-level management required
+Less infrastructure maintenance| More infrastructure control
+Pay for allocated task resources and duration| Pay for EC2 infrastructure and related resources
+
+Both options support small and large applications. The choice depends on workload, cost, control, and operational requirements.
+
+5. Docker Compose vs ECS
+
+Docker Compose and ECS both help run containerized applications, but they serve different environments and purposes.
+
+Docker Compose| Amazon ECS
+Uses compose.yaml| Uses Task Definitions
+Defines container services| Defines container configurations and tasks
+Commonly used for local development| Used to run containers on AWS
+Manages containers through Compose| Manages tasks and services through ECS
+
+Mapping Docker Compose Concepts to ECS
+
+- Compose image → Container image in ECS.
+- Compose web/db configuration → Container definitions in Task Definition(s).
+- Running containers → Containers running inside ECS Tasks.
+- Compose network → ECS networking configuration.
+- Compose orchestration → ECS orchestration.
+
+Important: Docker Compose "services:" and ECS Services are not the same thing.
+
+6. ECS Configuration and Application Code
+
+ECS does not write or automatically fix application code.
+
+For example, in a Flask Notes Application:
+
+- app.py contains application logic.
+- index.html contains the frontend.
+- Dockerfile defines how the image is built.
+- Task Definition provides the runtime configuration.
+
+ECS uses the prepared Docker image to run the application.
+
+Environment variables can be configured in the Task Definition. Sensitive values should be provided securely using AWS Secrets Manager or Systems Manager Parameter Store.
+
+7. ECS Troubleshooting
+
+If an ECS application fails, we need to identify the root cause.
+
+Important troubleshooting checks
+
+1. ECS Task Status – Check whether the Task is RUNNING or STOPPED.
+2. Task Stopped Reason – Understand why the Task stopped.
+3. CloudWatch Logs – Check application and container errors.
+4. ECS Service Events – Check deployment and scheduling problems.
+5. Container Health – Check whether the application is healthy.
+6. Networking – Check Security Groups, ports, subnets, and connectivity.
+7. CloudWatch Metrics – Monitor CPU and memory usage.
+
+Examples of Application Errors
+
+Missing Environment Variable:
+
+- Check application logs.
+- Identify the missing variable.
+- Update the Task Definition.
+- Deploy the updated revision.
+
+Missing Database Table:
+
+- Check database logs and application errors.
+- Create the required table or run database migrations.
+- Verify the application again.
+
+Application Code Error:
+
+- Fix the source code locally.
+- Push the updated code to GitHub.
+- Build a new Docker image.
+- Deploy the updated image to ECS.
+
+ECS can replace failed Tasks, but it cannot automatically fix application code or database errors.
+
+8. ECS and CI/CD Integration
+
+We learned how ECS fits into an automated CI/CD pipeline.
+
+CI – Continuous Integration
+
+- Developer pushes code to GitHub.
+- GitHub Actions runs automated checks.
+- Tests are executed.
+- Docker image is built.
+
+CD – Continuous Delivery / Deployment
+
+- Updated Docker image is pushed to a registry.
+- ECS Task Definition is updated with the new image.
+- A new Task Definition revision is registered.
+- ECS Service deploys the updated application.
+
+The deployment process can be automated using GitHub Actions.
+
+Important: If CI tests fail, the pipeline should prevent deployment.
+
+9. ECS with Application Load Balancer (ALB)
+
+An Application Load Balancer can distribute incoming traffic across healthy ECS Tasks.
+
 Example:
 
-If the desired count is 2, ECS Service tries to maintain two running Tasks.
-
-If a Task stops unexpectedly, ECS Service can launch a replacement Task.
-
-Important: ECS can replace a failed Task, but it cannot automatically fix bugs in application code.
-
-6. ECS Launch Options
-
-ECS provides two main compute options:
-
-A. ECS with EC2
-
-- We provide and manage EC2 instances.
-- ECS runs Tasks on the EC2 infrastructure.
-- We have more control over the underlying infrastructure.
-- We are responsible for server maintenance and capacity management.
-
-B. ECS with Fargate
-
-- Server infrastructure is managed by AWS.
-- We do not need to create or maintain EC2 instances.
-- We focus on Task Definitions and containerized applications.
-- It reduces server management responsibilities.
-
-7. Fargate vs EC2
-
-Feature| Fargate| EC2
-Server management| AWS manages it| We manage it
-Infrastructure control| Less| More
-Server maintenance| Not required by us| Our responsibility
-Customization| More limited| More control
-Use case| Reduce infrastructure management| Custom infrastructure requirements
-
-Both options can run small and large applications.
-
-8. Troubleshooting in ECS
-
-Fargate
-
-- Check ECS Task status.
-- Check CloudWatch application logs.
-- Check ECS Service events.
-- Verify environment variables and networking.
-
-EC2
-
-- Perform the same ECS troubleshooting.
-- Also check EC2 instance health.
-- Check server resources and infrastructure configuration.
-
-ECS manages container workloads, but developers and DevOps engineers must investigate and fix application or configuration problems.
-
-9. What I Learned Today
-
-- Introduction to Amazon ECS.
-- Understanding ECS Cluster.
-- Difference between Task Definition and Task.
-- Understanding ECS Service and desired count.
-- Difference between ECS Fargate and EC2.
-- Basic troubleshooting concepts in ECS.
-
-10. Important Notes
-
-- Cluster is a logical environment for organizing Tasks.
-- Task Definition is a blueprint.
-- Task is the running workload.
+- User sends a request.
+- ALB receives the request.
+- Target Group forwards traffic to healthy Tasks.
 - ECS Service maintains the desired number of Tasks.
-- Fargate removes the need to manage underlying servers.
-- EC2 provides more infrastructure control.
-- Replacing a Task does not automatically fix application bugs.
 
-Day 5 Status: ECS Fundamentals – Conceptual Learning Completed.
+ALB health checks and ECS Service task replacement are different mechanisms.
 
-Next: Docker Compose vs ECS mapping and practical ECS deployment.
+10. What I Learned on Day 5
+
+- Understood Amazon ECS and its purpose.
+- Learned ECS Cluster, Task Definition, Task, and Service.
+- Understood the difference between Fargate and EC2.
+- Learned how ECS pulls and runs Docker images.
+- Compared Docker Compose with ECS.
+- Understood environment variables and application configuration in ECS.
+- Learned ECS troubleshooting using Task Status, Service Events, and CloudWatch Logs.
+- Understood how CI/CD can automate ECS deployments.
+- Learned how ALB works with ECS Tasks.
+
+11. Practical Work Status
+
+Day 5 was focused on conceptual learning, revision, MCQs, and interview-style understanding.
+
+No ECS Cluster or Fargate/EC2 deployment was created during this session.
+
+Planned Practical Work
+
+- Deploy the Flask Notes Application using ECS Fargate.
+- Configure ECS Task Definition and Service.
+- Integrate Application Load Balancer.
+- Practice monitoring and troubleshooting.
+- Deploy the same application using ECS on EC2.
+- Understand automated deployment using GitHub Actions.
+
+Conclusion
+
+Day 5 helped me understand how Docker containers can be deployed and managed on AWS using ECS, and how ECS connects with CI/CD, ALB, and CloudWatch.
