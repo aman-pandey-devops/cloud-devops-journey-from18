@@ -1,0 +1,151 @@
+Day 6 – Part 1: CI vs CD (Continuous Integration & Continuous Delivery/Deployment)
+
+1. Continuous Integration (CI)
+
+Continuous Integration is the practice of automatically checking and testing code changes whenever developers push code to a shared repository.
+
+CI Workflow
+
+1. Developer pushes code to GitHub.
+2. GitHub Actions workflow is triggered.
+3. Python environment and dependencies are configured.
+4. Python syntax checks are performed.
+5. Automated tests are executed using pytest.
+6. Docker image can be built.
+
+Main Purpose: To detect errors early and ensure that new code changes do not break the application.
+
+Important: If automated tests fail, the deployment pipeline should stop.
+
+2. Continuous Delivery (CD)
+
+Continuous Delivery ensures that successfully tested application changes are ready for production deployment.
+
+- CI tests must pass.
+- The application is prepared for deployment.
+- Production deployment may require manual approval.
+
+3. Continuous Deployment (CD)
+
+Continuous Deployment automatically deploys application changes to production after all required checks pass.
+
+- CI tests pass.
+- Docker image is built.
+- Image is pushed to a container registry.
+- Deployment is triggered automatically.
+- Updated application runs on the target infrastructure.
+
+Continuous Delivery vs Continuous Deployment
+
+Continuous Delivery| Continuous Deployment
+Application is ready for deployment.| Application is automatically deployed.
+Manual approval may be required.| No manual production approval is required.
+Deployment can be triggered manually.| Deployment happens automatically after successful checks.
+
+4. Docker Container Registry
+
+A Container Registry is a service used to store and distribute Docker images.
+
+Two common registries:
+
+Docker Hub
+
+- Public and private Docker image registry.
+- We previously pushed our Flask Notes App image here.
+
+Amazon Elastic Container Registry (ECR)
+
+- AWS-managed container image registry.
+- Stores Docker images.
+- ECS can pull images from ECR to run containers.
+
+Important: ECR stores images; it does not run containers.
+
+5. ECS Deployment with Fargate
+
+AWS services involved in our deployment:
+
+AWS Service| Purpose
+Amazon ECR| Stores Docker images.
+Amazon ECS| Manages and orchestrates containers.
+AWS Fargate| Runs containers without managing EC2 host servers.
+Amazon RDS| Provides a managed relational database.
+Amazon CloudWatch| Collects application logs and monitoring metrics.
+
+Deployment Workflow
+
+1. Build the Docker image.
+2. Push the image to Amazon ECR.
+3. Configure an ECS Task Definition.
+4. Create an ECS Service.
+5. Select Fargate as the compute option.
+6. ECS pulls the image and runs the application.
+
+6. Automating Deployment with GitHub Actions
+
+We can automate CI and CD using GitHub Actions.
+
+We plan to maintain two separate workflow files:
+
+- "ci.yaml" – Runs code checks, pytest tests and Docker image build.
+- "cd.yaml" – Pushes the updated image to ECR and deploys it through ECS.
+
+Separate workflow files are optional; CI and CD can also be configured in one workflow.
+
+Automated CI/CD Pipeline
+
+GitHub Code Push → GitHub Actions → CI Tests → Docker Image Build → ECR Image Push → ECS Deployment → Fargate Runs Updated Container.
+
+Important: If CI tests fail, deployment should not proceed.
+
+When the application is updated:
+
+- A new Docker image version is built.
+- The updated image is pushed to ECR.
+- A new ECS Task Definition revision can be registered.
+- The existing ECS Service deploys the updated version.
+- There is no need to create a new ECS Cluster for every application update.
+
+7. Fargate vs ECS on EC2 – Troubleshooting
+
+ECS with Fargate
+
+- AWS manages the underlying server infrastructure.
+- No direct SSH access to the underlying host.
+- Application logs can be checked using CloudWatch Logs.
+- ECS Task Status, Stopped Reason and Service Events help identify failures.
+- CloudWatch Metrics help monitor CPU and memory.
+
+ECS on EC2
+
+- We manage the EC2 instances.
+- We can SSH into the host for server-level troubleshooting.
+- We can investigate Docker, operating system, CPU, memory and disk issues.
+- CloudWatch can also be used for monitoring and logs.
+
+Key Difference: Fargate removes host-server management, but application and container troubleshooting are still our responsibility.
+
+8. Day 6 – Part 1 Summary
+
+- CI automatically checks and tests code changes.
+- CD prepares or deploys tested application versions.
+- Continuous Delivery may require manual approval.
+- Continuous Deployment automatically deploys after successful checks.
+- Docker Hub and ECR store container images.
+- ECS manages container deployment.
+- Fargate runs containers without requiring us to manage EC2 hosts.
+- CloudWatch Logs helps troubleshoot Fargate applications.
+- GitHub Actions can automate the complete CI/CD workflow.
+
+Practical Work Planned – Day 6 Part 2
+
+We will deploy our existing Flask Notes App using:
+
+- GitHub Actions
+- Docker
+- Amazon ECR
+- Amazon ECS
+- AWS Fargate
+- PostgreSQL database
+
+Goal: Automate the application build, image push and ECS deployment using CI/CD.
