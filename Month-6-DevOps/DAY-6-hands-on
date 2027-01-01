@@ -1,0 +1,160 @@
+Day 6 – CI/CD with GitHub Actions, Amazon ECR & ECS Fargate
+
+1. What I Learned
+
+Today I learned the basics of Continuous Delivery (CD) and how an application can be deployed to AWS using GitHub Actions.
+
+CI vs CD
+
+- CI (Continuous Integration): Automatically checks code through dependency installation, syntax checks and automated tests.
+- CD (Continuous Delivery/Deployment): Automates the process of preparing and deploying an application after successful CI checks.
+
+2. Docker Image Push to Amazon ECR
+
+I created a private ECR repository named "flask-app".
+
+Steps performed
+
+1. Authenticated Docker with Amazon ECR using AWS CLI.
+2. Tagged my existing Docker image with the ECR repository URI.
+3. Pushed the image to ECR.
+
+Example commands:
+
+aws ecr get-login-password --region eu-north-1 | docker login --username AWS --password-stdin 685248003859.dkr.ecr.eu-north-1.amazonaws.com
+
+docker tag aman1030/aman-notes-app:v1 685248003859.dkr.ecr.eu-north-1.amazonaws.com/flask-app:v1
+
+docker push 685248003859.dkr.ecr.eu-north-1.amazonaws.com/flask-app:v1
+
+What I understood:
+
+- ECR is a managed container image registry.
+- ECS can pull container images from ECR.
+- My Flask application image is stored in ECR.
+- PostgreSQL can run using its public Docker image, "postgres:16-alpine".
+
+3. Amazon ECS Concepts
+
+ECS Cluster
+
+A logical grouping where ECS services and tasks are managed.
+
+Created cluster: "flask-app-cluster"
+
+Task Definition
+
+A blueprint that defines how containers should run.
+
+Configured:
+
+- Launch type: AWS Fargate
+- Operating system: Linux
+- Architecture: X86_64
+- Network mode: awsvpc
+- Flask container: "flask-notes-web"
+- PostgreSQL container: "flask-notes-db"
+- Flask port: 5000
+- PostgreSQL port: 5432
+
+Environment Variables
+
+For PostgreSQL initialization:
+
+Variable| Purpose
+POSTGRES_DB| Database name
+POSTGRES_USER| Database username
+POSTGRES_PASSWORD| Database password
+
+ECS Service
+
+An ECS Service maintains the desired number of running tasks and can replace failed tasks.
+
+Created a service using the Fargate launch type with one desired task.
+
+4. AWS Fargate
+
+Fargate is a serverless compute engine for running containers through ECS.
+
+What I understood:
+
+- No need to manually create or manage EC2 container hosts.
+- ECS schedules containers on Fargate.
+- Each Fargate task uses its own networking configuration with awsvpc.
+- Container ports are configured inside the Task Definition.
+
+5. Application Deployment
+
+Successfully launched my Flask Notes App through ECS Fargate.
+
+Deployment flow:
+
+Docker Image
+     |
+     v
+Amazon ECR
+     |
+     v
+ECS Cluster
+     |
+     v
+Task Definition
+     |
+     v
+ECS Service
+     |
+     v
+AWS Fargate
+     |
+     v
+Running Application
+
+I also learned that a running ECS task does not automatically mean the application is healthy. Application-level testing and health checks are important.
+
+6. GitHub Actions – Existing CI/CD Workflow
+
+I extended my existing GitHub Actions workflow with AWS deployment steps.
+
+The workflow includes:
+
+1. Run automated tests using pytest.
+2. Build the Docker image.
+3. Authenticate with AWS.
+4. Log in to Amazon ECR.
+5. Push the Docker image to ECR.
+6. Trigger an ECS deployment using AWS CLI.
+
+Example ECS deployment command:
+
+aws ecs update-service \
+  --cluster flask-app-cluster \
+  --service YOUR_ECS_SERVICE_NAME \
+  --force-new-deployment
+
+Important: My current workflow uses IAM User Access Keys stored in GitHub Repository Secrets. This is not GitHub OIDC authentication.
+
+7. Important Concepts for Future Improvement
+
+- Immutable Docker image tags instead of relying on "latest".
+- Registering new ECS Task Definition revisions.
+- GitHub Actions authentication using AWS OIDC.
+- Deployment verification and health checks.
+- Troubleshooting failed GitHub Actions jobs.
+- ECS deployment rollback.
+- Secure database credentials using AWS Secrets Manager.
+
+8. Cost Management
+
+After completing the hands-on deployment:
+
+- Scaled the ECS Service desired task count to zero.
+- Checked that Fargate tasks were stopped.
+- Learned that stopping Fargate tasks does not automatically remove charges from other AWS resources such as NAT Gateways, ECR storage or CloudWatch Logs.
+
+Final Learning Outcome
+
+I learned how to manually deploy a Dockerized Flask application to AWS ECS using Fargate and Amazon ECR.
+
+I also understood how GitHub Actions can automate the process of testing, building, pushing and deploying container images.
+
+Next Goal: Strengthen the existing CD workflow with better troubleshooting, immutable image tags, Task Definition revision automation, OIDC authentication, deployment verification and rollback.
